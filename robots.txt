@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://insight-2027.meskeveeyamcollege.ac.in/sitemap.xml
