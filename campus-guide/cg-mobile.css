@@ -161,6 +161,19 @@ a {
     min-height: 40px;
     padding: 6px 12px;
     font-size: 12.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .route-metrics-row {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .route-metrics {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .metric-pill {
+    white-space: nowrap;
   }
   .accessible-check {
     min-height: 40px;
@@ -225,6 +238,21 @@ a {
   .map-stage,
   .cg-head {
     -webkit-text-size-adjust: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .route-panel {
+    padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
+    max-height: min(60dvh, calc(var(--cg-h) - 96px));
+  }
+  .steps-toggle-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .metric-pill {
+    font-size: 11.5px;
+    padding: 4px 8px;
   }
 }
 

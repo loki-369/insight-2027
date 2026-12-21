@@ -56,7 +56,7 @@ html,body{margin:0;background:#f1efe8}
 <div id="root"></div>
 <div class="cg-h-status" id="cg-net" role="status" aria-live="polite" hidden></div>
 <noscript><p style="padding:24px;font-family:system-ui">The interactive campus map needs JavaScript. Venue list: Open Auditorium, New Auditorium, AV Hall, ICT 1, ICT 2, Conference Room. Ask at the Main Block reception for directions.</p></noscript>
-<script type="module" crossorigin src="assets/index-Dtm1QOoC.js"></script>
+<script type="module" crossorigin src="assets/index-Dtm1QOoC.js?v=2"></script>
 <script>
 (function () {
   var badge = document.getElementById('cg-net');
@@ -80,15 +80,12 @@ html,body{margin:0;background:#f1efe8}
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
       var hadController = !!navigator.serviceWorker.controller;
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function () {
         if (hadController) return;
-        var worker = reg.installing || reg.waiting;
-        if (worker) {
-          worker.addEventListener('statechange', function () {
-            if (worker.state === 'activated' && navigator.onLine) {
-              showBadge('Saved offline', false, true);
-            }
-          });
+        return navigator.serviceWorker.ready;
+      }).then(function (readyReg) {
+        if (readyReg && navigator.onLine) {
+          showBadge('Saved offline', false, true);
         }
       }).catch(function () {});
     });
