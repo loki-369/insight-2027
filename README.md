@@ -94,3 +94,9 @@ Full-bleed photos, 232px compact cards (carousel + grid), clamped text, "View pr
 ## v13 – speaker photos show the whole face (natural ratio, no forced crop)
 
 ## v14 – phone carousel: left arrow now points left (double flip removed)
+
+## Campus Guide (`/campus-guide/`)
+Interactive campus map + walking directions (React/Vite bundle, loaded on `/campus-guide/` only; the homepage never requests it).
+- Built files: `campus-guide/assets/` (JS + CSS), self-hosted fonts in `campus-guide/fonts/`, host page `campus-guide/index.html`.
+- Source lives in the separate `mes-campus-map` project. Venue data: `src/data/campusVenues.ts`. After editing it run `npm run build`, then copy `dist/assets/*` into `campus-guide/assets/` and update the two file names in `campus-guide/index.html`.
+- Venues: Open Auditorium (entrance only), AV Hall (Main Block 1st floor, entrance only), and New Auditorium, ICT 1, ICT 2, Conference Room (**Location TBC**, routing disabled until confirmed).
