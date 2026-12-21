@@ -429,6 +429,8 @@ dialog.lb:not([open]){display:none}
 .ftr-bot{border-top:1px solid var(--line-dk);padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;font-size:.8125rem;color:#8fa6cd}
 .ftr-bot a{color:#d3e0f6}
 .ftr-bot .up{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;min-height:44px}
+.ftr-bot .spedor{flex:1 1 100%;font-size:11px;letter-spacing:.04em;color:#7e95bc;opacity:.78;text-align:center;margin-top:2px}
+.ftr-bot .spedor b{font-weight:600;color:#9bb0d3}
 .ftr-bot .up svg{width:16px;height:16px}
 @media(min-width:900px){.ftr-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.ftr .cols{grid-template-columns:repeat(3,minmax(0,1fr))}.ftr .cw{grid-column:auto}}
 

@@ -14,17 +14,39 @@
   /* ---------- Subjects dropdown (desktop) ---------- */
   var dd = $('.nav .dd');
   if (dd) {
-    var ddb = $('button', dd);
-    var setDd = function (o) { dd.classList.toggle('open', o); ddb.setAttribute('aria-expanded', String(o)); };
-    ddb.addEventListener('click', function (e) { e.stopPropagation(); setDd(!dd.classList.contains('open')); });
+    var ddb = $('button', dd), hoverAt = 0, pinned = false, t = 0;
+    var setDd = function (o) { dd.classList.toggle('open', o); ddb.setAttribute('aria-expanded', String(o)); if (!o) pinned = false; };
+    ddb.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = dd.classList.contains('open');
+      /* If mouseenter just opened the menu moments ago, pin it open instead of immediately toggling shut */
+      if (open && !pinned && (Date.now() - hoverAt < 450)) { pinned = true; return; }
+      if (open) setDd(false);
+      else { pinned = true; setDd(true); }
+    });
     d.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('open')) { setDd(false); ddb.focus(); } });
     dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) setDd(false); });
     if (window.matchMedia && matchMedia('(hover:hover)').matches) {
-      var t; dd.addEventListener('mouseenter', function () { clearTimeout(t); setDd(true); });
-      dd.addEventListener('mouseleave', function () { t = setTimeout(function () { setDd(false); }, 160); });
+      dd.addEventListener('mouseenter', function () {
+        clearTimeout(t);
+        if (!dd.classList.contains('open')) { hoverAt = Date.now(); setDd(true); }
+      });
+      dd.addEventListener('mouseleave', function () {
+        if (pinned) return;
+        t = setTimeout(function () { setDd(false); }, 180);
+      });
     }
   }
+
+  /* ---------- Back to top (reliable even with sticky header) ---------- */
+  $$('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', '#top');
+    });
+  });
 
   /* ---------- mobile drawer ---------- */
   var bg = $('.burger'), dr = $('.drawer');
