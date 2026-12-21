@@ -1,0 +1,23 @@
+{
+  "name": "INSIGHT 5.0 Campus Guide",
+  "short_name": "Campus Guide",
+  "description": "Interactive campus map and walking directions for INSIGHT 5.0 at MES Keveeyam College, Valanchery.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1efe8",
+  "theme_color": "#061a3f",
+  "icons": [
+    {
+      "src": "../assets/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "../assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
