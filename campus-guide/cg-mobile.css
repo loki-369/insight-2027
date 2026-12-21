@@ -1,0 +1,259 @@
+/* Mobile UX & layout overrides for /campus-guide/ (loaded after the Vite bundle CSS). */
+
+/* Restore --cg-h after the Vite bundle resets it to 100dvh, and lock shell height with flex */
+:root {
+  --cg-h: calc(100vh - var(--hh) - env(safe-area-inset-top));
+  --cg-h: calc(100dvh - var(--hh) - env(safe-area-inset-top));
+}
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.cg-head {
+  flex: 0 0 auto;
+}
+#root {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: var(--cg-h);
+}
+.app-shell {
+  height: 100%;
+}
+
+/* Fix desktop route-panel overlap with venue-strip (66px) and filter-strip (106px, 34px tall) */
+.route-panel {
+  top: 148px;
+  max-height: calc(var(--cg-h) - 164px);
+}
+
+/* Keep search dropdown scrollable on short screens or with the mobile keyboard open */
+.search-dropdown {
+  max-height: calc(var(--cg-h) - 82px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Smooth momentum scrolling inside panels */
+.info-panel-body,
+.route-panel,
+.audit-modal-body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Prevent accidental tap highlight and double-tap zoom on map controls */
+button,
+select,
+a {
+  touch-action: manipulation;
+}
+
+/* Keep header safe-area insets balanced on notched & landscape phones */
+.cg-head {
+  height: calc(var(--hh) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+}
+.cg-h-status {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: #061a3f;
+  border: 1px solid #061a3f;
+  color: #ffffff;
+  font: 600 12.5px/1 'DM Sans', 'Inter', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(6, 26, 63, 0.25);
+  pointer-events: none;
+}
+.cg-h-status.is-offline {
+  background: #fffbeb;
+  border-color: #b45309;
+  color: #92400e;
+}
+.cg-h-status[hidden] {
+  display: none;
+}
+
+/* Tablet/mobile header overflow protection */
+@media (max-width: 820px) {
+  .cg-head {
+    gap: 8px;
+  }
+  .cg-nav {
+    gap: 2px;
+    min-width: 0;
+  }
+  .cg-nav a {
+    white-space: nowrap;
+  }
+}
+
+/* Mobile-specific fixes: no double safe-area top gap, >=44px touch targets, clean sheet caps */
+@media (max-width: 720px) {
+  .top-bar {
+    top: 10px;
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+  }
+  .venue-strip {
+    top: 64px;
+    left: max(10px, env(safe-area-inset-left));
+    right: 0;
+    padding-bottom: 6px;
+  }
+  .venue-chip {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .filter-strip {
+    top: 120px;
+    left: max(10px, env(safe-area-inset-left));
+    right: 0;
+  }
+  .filter-chip {
+    min-height: 40px;
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .search-clear {
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
+  }
+  .swap-btn {
+    width: 40px;
+    height: 40px;
+    right: 4px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .popover-close-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+  .info-panel-handle-btn {
+    height: 30px;
+  }
+  .venue-route-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .steps-toggle-btn {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+  .accessible-check {
+    min-height: 40px;
+    font-size: 13px;
+  }
+  .accessible-check input {
+    width: 18px;
+    height: 18px;
+  }
+  .text-clear-btn {
+    min-height: 40px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .route-panel {
+    top: auto;
+    max-height: min(56dvh, calc(var(--cg-h) - 120px));
+    padding: 8px max(14px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .info-panel {
+    max-height: calc(var(--cg-h) - 64px);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .info-panel.is-snap-full {
+    height: min(82dvh, calc(var(--cg-h) - 68px));
+    max-height: calc(var(--cg-h) - 68px);
+  }
+  .info-panel.is-snap-half {
+    height: min(48dvh, calc(var(--cg-h) - 110px));
+    max-height: min(54dvh, calc(var(--cg-h) - 110px));
+  }
+  .search-dropdown {
+    max-height: min(58dvh, calc(var(--cg-h) - 74px));
+  }
+  .search-result {
+    min-height: 52px;
+    padding: 10px 14px;
+  }
+  .layers-popover {
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    max-height: calc(var(--cg-h) - 80px);
+    overflow-y: auto;
+  }
+  .layer-toggle {
+    min-height: 44px;
+  }
+  .audit-modal {
+    max-height: calc(var(--cg-h) - 32px);
+  }
+  /* Fix subtle focus ring visibility on mobile touch & keyboard */
+  .venue-chip:focus-visible,
+  .filter-chip:focus-visible,
+  .route-toggle-btn:focus-visible,
+  .control-group button:focus-visible,
+  .icon-btn:focus-visible {
+    outline: 3px solid #1456d6;
+    outline-offset: 2px;
+  }
+  /* Prevent text size inflation */
+  .map-stage,
+  .cg-head {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* Short landscape phones: make sheets fit without blocking the map header */
+@media (max-height: 520px) {
+  :root {
+    --hh: 52px;
+  }
+  .cg-brand img {
+    height: 28px;
+  }
+  .route-panel {
+    max-height: calc(var(--cg-h) - 66px);
+  }
+  .info-panel.is-snap-peek {
+    height: 140px;
+  }
+  .info-panel.is-snap-half {
+    height: calc(var(--cg-h) - 76px);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .route-dash-animate,
+  .ping-ring,
+  .info-panel,
+  .route-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
