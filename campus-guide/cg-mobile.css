@@ -24,6 +24,33 @@ body {
   height: 100%;
 }
 
+/* Smooth GPU-composited map sheet with crisp flush clipping for edge-to-edge road */
+.campus-viewport {
+  contain: layout style;
+}
+.campus-viewport-stage {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.campus-svg {
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(30, 41, 59, 0.08), 0 10px 30px rgba(15, 23, 42, 0.1);
+  filter: none;
+}
+.control-group button:active,
+.venue-chip:active,
+.filter-chip:active,
+.route-toggle-btn:active {
+  transform: scale(0.97);
+}
+.control-group button,
+.venue-chip,
+.filter-chip,
+.route-toggle-btn {
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
 /* Fix desktop route-panel overlap with venue-strip (66px) and filter-strip (106px, 34px tall) */
 .route-panel {
   top: 148px;
