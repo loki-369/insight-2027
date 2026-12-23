@@ -2,13 +2,13 @@
  * Bump CACHE_VERSION whenever any file in /campus-guide/ or its logos change. */
 'use strict';
 
-var CACHE_VERSION = 'insight-cg-v3';
+var CACHE_VERSION = 'insight-cg-v7';
 var PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './cg-mobile.css',
-  './assets/index-Dtm1QOoC.js?v=2',
+  './assets/index-Dtm1QOoC.js?v=6',
   './assets/index-P6J2c0wJ.css',
   './fonts/dmsans-var.woff',
   './fonts/inter-Regular.woff',
